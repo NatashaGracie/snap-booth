@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>snap ♡ booth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body>
+  <div class="toolbar">
+    <div class="tb-wrap">
+      <button class="tb-btn" id="ringBtn" title="Ring light" aria-label="Ring light settings">💡</button>
+      <div class="ring-pop" id="ringPop" hidden>
+        <div class="mk-head">
+          <span class="mk-title">💡 Ring light</span>
+          <label class="switch"><input type="checkbox" id="ringOn" checked /><span></span></label>
+        </div>
+        <div class="mk-head"><span class="label">Brightness</span><span class="val" id="ringBrightVal">100%</span></div>
+        <input type="range" id="ringBright" min="10" max="100" value="100" />
+        <div class="mk-head"><span class="label">Thickness</span><span class="val" id="ringThickVal">34px</span></div>
+        <input type="range" id="ringThick" min="12" max="80" value="34" />
+        <div class="mk-head"><span class="label">Colour</span></div>
+        <div class="swatches" id="ringSw"></div>
+      </div>
+    </div>
+    <button class="tb-btn" id="viewBtn" title="Switch to big-screen layout" aria-label="Switch page layout">🎬</button>
+    <button class="tb-btn" id="themeBtn" title="Dark / light mode" aria-label="Toggle dark mode">🌙</button>
+  </div>
+
+  <header class="top">
+    <h1 class="logo">snap <span class="heart">♡</span> booth</h1>
+    <p class="tag">strike a pose, bestie ✨</p>
+  </header>
+
+  <main class="app">
+    <section class="stage">
+      <div class="ring" id="ring">
+      <div class="viewfinder" id="viewfinder">
+        <canvas id="live" width="1280" height="960"></canvas>
+        <div id="camMsg" class="cam-msg">
+          <div class="cam-emoji">📷</div>
+          <p id="camMsgText">Waking up the camera…</p>
+          <button id="retryCam" class="btn ghost" hidden>Allow camera</button>
+        </div>
+        <div id="countdown" class="countdown"></div>
+        <div id="flash" class="flash"></div>
+        <div id="shotDots" class="shot-dots"></div>
+        <div id="faceStatus" class="face-status"></div>
+      </div>
+      </div>
+
+      <div class="bar">
+        <div class="group">
+          <span class="label">Layout</span>
+          <div class="seg" id="layoutSeg"></div>
+        </div>
+        <button id="snap" class="snap" title="Take photo (Space)" disabled>
+          <span class="snap-inner">📸</span>
+        </button>
+        <div class="group">
+          <span class="label">Timer</span>
+          <div class="seg" id="timerSeg"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="filters"><span class="ti">🎨</span>Filters</button>
+        <button class="tab" data-tab="stickers"><span class="ti">👑</span>Stickers</button>
+        <button class="tab" data-tab="makeup"><span class="ti">💄</span>Makeup</button>
+        <button class="tab" data-tab="bg"><span class="ti">🏞️</span>Scene</button>
+        <button class="tab" data-tab="frames"><span class="ti">🖼️</span>Frames</button>
+      </nav>
+      <div class="pane" id="pane-bg">
+        <span class="label pane-label">Backgrounds</span>
+        <div class="grid" id="sceneGrid"></div>
+        <button class="btn ghost change-upload" id="changeUpload" hidden>📁 Choose another photo</button>
+        <span class="label pane-label">Colours</span>
+        <div class="grid" id="colorGrid"></div>
+        <span class="label pane-label">Lens</span>
+        <div class="grid" id="lensGrid"></div>
+        <p class="mk-note" id="bgNote"></p>
+        <input type="file" id="bgUpload" accept="image/*" hidden />
+      </div>
+      <div class="pane active" id="pane-filters"><div class="grid" id="filterGrid"></div></div>
+      <div class="pane" id="pane-stickers"><div class="grid" id="stickerGrid"></div></div>
+      <div class="pane" id="pane-makeup">
+        <div class="mk-section">
+          <div class="mk-head"><span class="mk-title">✨ Smooth skin</span><span class="val" id="smoothVal">0%</span></div>
+          <input type="range" id="smooth" min="0" max="100" value="0" />
+        </div>
+        <div class="mk-section">
+          <div class="mk-head"><span class="mk-title">🌸 Blush</span><span class="val" id="blushVal">60%</span></div>
+          <div class="swatches" id="blushSw"></div>
+          <input type="range" id="blushOp" min="0" max="100" value="60" />
+        </div>
+        <div class="mk-section">
+          <div class="mk-head"><span class="mk-title">💋 Lips</span><span class="val" id="lipVal">60%</span></div>
+          <div class="swatches" id="lipSw"></div>
+          <input type="range" id="lipOp" min="0" max="100" value="60" />
+        </div>
+        <p class="mk-note" id="mkNote"></p>
+        <button class="btn ghost mk-reset" id="mkReset">↺ Remove all makeup</button>
+      </div>
+      <div class="pane" id="pane-frames"><div class="grid frames" id="frameGrid"></div></div>
+    </aside>
+  </main>
+
+  <div id="result" class="modal" hidden>
+    <div class="sheet">
+      <div class="result-preview"><img id="resultImg" alt="Your photobooth result" /></div>
+      <div class="result-side">
+        <h2>cute!! 💕</h2>
+        <label class="field">
+          <span>Caption</span>
+          <input id="caption" maxlength="28" value="photobooth ♡" />
+        </label>
+        <span class="label">Frame</span>
+        <div class="grid frames small" id="resultFrameGrid"></div>
+        <span class="label">Save as</span>
+        <div class="downloads">
+          <button class="btn" data-dl="jpg">🖼️ JPG</button>
+          <button class="btn" data-dl="pdf">📄 PDF</button>
+          <button class="btn" data-dl="gif">🎞️ GIF</button>
+        </div>
+        <p id="dlStatus" class="dl-status"></p>
+        <button id="retake" class="btn ghost">↺ Retake</button>
+      </div>
+    </div>
+  </div>
+
+  <video id="video" playsinline muted autoplay></video>
+  <script src="app.js?v=6"></script>
+</body>
+</html>

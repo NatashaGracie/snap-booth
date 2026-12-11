@@ -1,0 +1,11 @@
+# Claude Code / editor settings
+.claude/
+.vscode/
+
+# OS junk
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Python
+__pycache__/
