@@ -1106,6 +1106,7 @@
     live.width = video.videoWidth;
     live.height = video.videoHeight;
     $('#viewfinder').style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+    document.documentElement.style.setProperty('--ar', (video.videoWidth / video.videoHeight).toFixed(4));
     camMsg.hidden = true;
     state.ready = true;
     $('#snap').disabled = false;

@@ -2,6 +2,10 @@
 
 A cute photobooth that runs in your web browser. Take photos with your webcam, then decorate them and save them.
 
+**Try it:** https://natashagracie.github.io/snap-booth/
+
+![snap booth preview](og-image.png)
+
 ## Features
 
 - **Layouts:** single photo, 4-photo strip, or 2×2 grid, with a 3, 5 or 10 second countdown

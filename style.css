@@ -292,11 +292,12 @@ body.theater .top { padding: 8px 16px 0; }
 body.theater .logo { font-size: 2.1rem; }
 body.theater .tag { display: none; }
 body.theater .app { padding-top: 8px; }
-body.theater .app { grid-template-columns: 1fr; max-width: 1500px; }
+body.theater .app { grid-template-columns: 1fr; max-width: none; padding-left: 16px; padding-right: 16px; }
 body.theater .stage { display: flex; flex-direction: column; align-items: center; }
 /* fit the camera to the screen height (header ≈ 90px) */
-body.theater .ring { width: min(100%, calc((100vh - 100px - var(--rt) * 2) * 4 / 3 + var(--rt) * 2)); }
-body.theater .ring.off { width: min(100%, calc((100vh - 100px) * 4 / 3)); }
+/* --ar = the webcam's width/height (set by app.js), so wide cameras get a wide view */
+body.theater .ring { width: min(100%, calc((100vh - 96px - var(--rt) * 2 - 16px) * var(--ar, 1.3333) + var(--rt) * 2 + 16px)); }
+body.theater .ring.off { width: min(100%, calc((100vh - 96px - 16px) * var(--ar, 1.3333) + 16px)); }
 body.theater .bar { width: min(100%, 760px); }
 body.theater .panel { width: 100%; max-width: 1150px; margin: 0 auto; }
 body.theater .tabs { max-width: 640px; margin-left: auto; margin-right: auto; }
