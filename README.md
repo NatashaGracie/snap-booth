@@ -2,7 +2,7 @@
 
 A cute photobooth that runs in your web browser. Take photos with your webcam, then decorate them and save them.
 
-**Try it:** https://natashagracie.github.io/snap-booth/
+**Try it:** https://snap-booth-photobooth.netlify.app/
 
 ![snap booth preview](og-image.png)
 
