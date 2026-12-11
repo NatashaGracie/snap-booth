@@ -19,7 +19,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"snap ♡ booth","url":"https://natashagracie.github.io/snap-booth/","applicationCategory":"PhotographyApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free, cute photobooth in your browser with face stickers, filters, makeup, backgrounds and frames. Save as JPG, PDF or GIF."}
+  </script>
 </head>
 <body>
   <div class="toolbar">
@@ -122,6 +125,53 @@
     </aside>
   </main>
 
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">A free, cute online photobooth 📸</h2>
+    <p class="about-lead">
+      snap ♡ booth turns your webcam into a photobooth. Take a single photo, a classic 4-photo strip or a 2×2 grid,
+      decorate it, and save it as a JPG, a printable PDF or an animated GIF. No app, no sign-up, and it's free.
+    </p>
+
+    <div class="about-grid">
+      <article class="about-card">
+        <h3>How to use it</h3>
+        <ol>
+          <li>Click <strong>Allow</strong> when your browser asks to use the camera.</li>
+          <li>Pick a layout (Single, Strip or Grid) and a countdown timer.</li>
+          <li>Choose a filter, face sticker, makeup look or background.</li>
+          <li>Press the 📸 button (or the space bar) and pose!</li>
+          <li>Pick a frame, write a caption and save your photos.</li>
+        </ol>
+      </article>
+
+      <article class="about-card">
+        <h3>What you can do</h3>
+        <ul>
+          <li><strong>Filters:</strong> B&amp;W, rustic, vintage, rosy, dreamy, noir, film and more</li>
+          <li><strong>Face stickers:</strong> heart crown, flower crown, bunny and kitty ears, sparkles</li>
+          <li><strong>Makeup:</strong> smooth skin, blush and lip colours with adjustable opacity</li>
+          <li><strong>Backgrounds:</strong> café, elevator, studio, fairy lights, Y2K, kawaii, beach, or your own photo</li>
+          <li><strong>Frames:</strong> polaroid, hearts, picnic, starry, daisy, film, sky and bow</li>
+          <li><strong>Extras:</strong> fisheye lens, ring light, dark mode and a big-screen layout</li>
+        </ul>
+      </article>
+
+      <article class="about-card">
+        <h3>Private by design 🔒</h3>
+        <p>
+          Everything happens inside your own browser. Your camera feed and photos are never uploaded or stored on
+          any server. When you close the page, they're gone unless you saved them.
+        </p>
+        <h3>Works on</h3>
+        <p>Laptops and desktops with a webcam, plus phones and tablets, in Chrome, Edge, Firefox and Safari.</p>
+      </article>
+    </div>
+
+    <footer class="site-foot">
+      made with ♡ · <a href="https://github.com/NatashaGracie/snap-booth">view the code on GitHub</a>
+    </footer>
+  </section>
+
   <div id="result" class="modal" hidden>
     <div class="sheet">
       <div class="result-preview"><img id="resultImg" alt="Your photobooth result" /></div>
@@ -146,6 +196,6 @@
   </div>
 
   <video id="video" playsinline muted autoplay></video>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

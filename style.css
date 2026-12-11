@@ -309,3 +309,17 @@ body.theater #pane-makeup .mk-note,
 body.theater #pane-makeup .mk-reset { grid-column: 1 / -1; }
 body.theater #pane-makeup .mk-reset { max-width: 320px; justify-self: center; }
 @media (max-width: 760px) { body.theater #pane-makeup.active { grid-template-columns: 1fr; } }
+
+/* ---------- about section (readable text for visitors + search engines) ---------- */
+.about { max-width: 1180px; margin: 10px auto 0; padding: 10px 20px 30px; }
+.about h2 { font-family: "Pacifico", cursive; font-weight: 400; color: var(--pink-deep); font-size: clamp(1.5rem, 3.2vw, 2.1rem); text-align: center; margin: 10px 0 6px; }
+.about-lead { max-width: 760px; margin: 0 auto 22px; text-align: center; line-height: 1.6; opacity: .85; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.about-card { background: var(--card); border: 3px solid var(--line); border-radius: 24px; padding: 18px 22px; box-shadow: var(--shadow); line-height: 1.55; }
+.about-card h3 { margin: 4px 0 8px; color: var(--pink-deep); font-size: 1.1rem; }
+.about-card h3:not(:first-child) { margin-top: 16px; }
+.about-card ol, .about-card ul { margin: 0; padding-left: 1.2em; }
+.about-card li { margin: 4px 0; }
+.about-card p { margin: 0; }
+.site-foot { text-align: center; margin-top: 26px; font-size: .9rem; opacity: .75; }
+.site-foot a { color: var(--pink-deep); font-weight: 600; }

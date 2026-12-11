@@ -1126,7 +1126,9 @@
     } catch (e) {
       camMsgText.textContent = e.name === 'NotAllowedError'
         ? 'Camera is blocked 🥺 allow it in your browser, then try again.'
-        : `Couldn't start the camera: ${e.message || e.name}`;
+        : e.name === 'NotFoundError'
+          ? 'No webcam found 📷 plug one in (or use a laptop or phone), then tap the button below.'
+          : `Couldn't start the camera: ${e.message || e.name}`;
       retryCam.hidden = false;
     }
   }
